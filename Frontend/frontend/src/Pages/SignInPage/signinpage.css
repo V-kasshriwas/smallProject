@@ -1,0 +1,118 @@
+.signin-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0c0721 0%, #150b35 100%);
+  padding: 2rem 0;
+}
+
+.header-container {
+  border: 5px solid rgb(204, 144, 253);
+  width: 80%;
+  max-width: 1100px;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background-color: rgba(0, 0, 0, 0.85);
+  border-radius: 35px;
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    0 6px 20px rgba(0, 0, 0, 0.19);
+}
+
+.signin-main {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.signIn_container {
+  border: 1px solid white;
+  width: 30%;
+  min-height: 25em;
+  border-radius: 25px;
+  background-color: white;
+  box-shadow: 10px 20px 30px rgba(211, 144, 242, 0.2);
+}
+
+.signin-divider {
+  width: 2px;
+  height: 80%;
+  background: rgba(204, 144, 253, 0.6);
+  border-radius: 2px;
+}
+
+.signin-right {
+  flex: 1;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 1rem;
+}
+
+.signin-right h2 {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+  color: #d098ff;
+}
+
+.signin-right-text,
+.signin-right-note {
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.header-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: rgb(204, 144, 253);
+  margin: 0;
+  padding: 0;
+  font-family: "Arial", sans-serif;
+}
+
+.sign_form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 1.5rem;
+}
+
+.Input_field {
+  width: 80%;
+  padding: 0.9em;
+  margin: 0.6em 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.btn {
+  width: 80%;
+  padding: 0.75em;
+  margin: 0.8em 0;
+  background-color: rgb(204, 144, 253);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: rgba(204, 144, 253, 0.9);
+}
+
+.error-message {
+  color: #ca2b2b;
+  font-size: 0.9rem;
+  width: 80%;
+  text-align: left;
+  margin: 0;
+}
