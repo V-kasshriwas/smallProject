@@ -5,6 +5,7 @@ const Loader = () => {
     <>
       <div className="loadingContainer">
         <div className="loader"></div>
+      <p>Loading...</p>
       </div>
     </>
   );

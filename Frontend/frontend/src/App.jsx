@@ -1,22 +1,17 @@
-import { useState, useCallback, useEffect } from "react";
-import { useNavigate, Routes, Route } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Routes, Route } from "react-router-dom";
 import EmployeePage from "./Pages/EmployeePage/employees.page.jsx";
 import ExplorePage from "./Pages/ExplorePage/explore.page.jsx";
 import AddEmployeePage from "./Pages/AddEmployeepage/AddEmployee.jsx";
 import SignInPage from "./Pages/SignInPage/SignInPage.jsx";
+import ViewPage from "./Pages/ViewPage/ViewPage.jsx";
 import Loader from "./Components/Loader/loader.jsx";
+import PrivateRoute from "./Components/PrivateRoute/PrivateRoute.jsx";
 
 import "./App.css";
 
 function App() {
   const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (!loading) {
-      navigate("/signIn");
-    }
-  }, [loading, navigate]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -25,16 +20,49 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  if (loading) {
-    return <Loader />;
-  }
-
   return (
     <Routes>
-      <Route path="/" element={<EmployeePage />} />
-      <Route path="/explore" element={<ExplorePage />} />
-      <Route path="/addemployee" element={<AddEmployeePage />} />
-      <Route path="/signIn" element={<SignInPage />} />
+      {/* Public route */}
+      <Route
+        path="/signIn"
+        element={
+          <SignInPage loadingState={loading} loadingComponent={Loader} />
+        }
+      />
+
+      {/* Protected routes */}
+      <Route
+        path="/"
+        element={
+          <PrivateRoute>
+            <EmployeePage loadingState={loading} Loader={Loader} />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/explore"
+        element={
+          <PrivateRoute>
+            <ExplorePage loadingState={loading} />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/addemployee"
+        element={
+          <PrivateRoute>
+            <AddEmployeePage loadingState={loading} Loader={Loader} />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/ViewPage"
+        element={
+          <PrivateRoute>
+            <ViewPage />
+          </PrivateRoute>
+        }
+      />
     </Routes>
   );
 }
